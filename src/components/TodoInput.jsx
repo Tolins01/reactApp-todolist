@@ -1,16 +1,22 @@
+import TextField from "@mui/material/TextField"
 import { useState } from "react"
 
 export default function TodoInput(props) {
-    const { handleAddTodos, todoValue, setTodoValue } = props
-    return (
-        <header>
-            <input value={todoValue} onChange={(e) => {
-                setTodoValue(e.target.value)
-            }} placeholder="Enter todo..." />
-            <button onClick={() => {
-                handleAddTodos(todoValue)
-                setTodoValue('')
-            }}>Add</button>
-        </header>
-    )
+
+const {handleAddTodos,todos,text} = props
+    
+  return (
+    <div className="main">
+      <TextField style={{marginTop:"1em"}} type="text" 
+      id="outlined-basic"
+      label="Todo-input"
+      value={text} 
+      placeholder='New To-do'
+      variant="outlined"
+      />
+      <button type="submit" onClick={()=>handleAddTodos(text)}>
+        Add Todo
+      </button>
+    </div>
+  )
 }

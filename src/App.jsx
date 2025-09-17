@@ -1,55 +1,34 @@
 import { useState, useEffect } from "react"
+import { styled } from '@mui/material/styles';
+import Paper from '@mui/material/Paper';
 import TodoInput from "./components/TodoInput"
 import TodoList from "./components/TodoList"
+import GenericEvtHandler from "./components/GenericEvtHandler";
+import Box from '@mui/material/Box';
+import Grid from '@mui/material/Grid';
+import NavBar from "./components/NavBar"
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
 
 function App() {
-  const [todos, setTodos] = useState([])
-  const [todoValue, setTodoValue] = useState('')
 
-  function persistData(newList) {
-    localStorage.setItem('todos', JSON.stringify({ todos: newList }))
-  }
-
-  function handleAddTodos(newTodo) {
-    const newTodoList = [...todos, newTodo]
-    persistData(newTodoList)
-    setTodos(newTodoList)
-  }
-
-  function handleDeleteTodo(index) {
-    const newTodoList = todos.filter((todo, todoIndex) => {
-      return todoIndex !== index
-    })
-    persistData(newTodoList)
-    setTodos(newTodoList)
-  }
-
-  function handleEditTodo(index) {
-    const valueToBeEdited = todos[index]
-    setTodoValue(valueToBeEdited)
-    handleDeleteTodo(index)
-  }
-
-  useEffect(() => {
-    if (!localStorage) {
-      return
-    }
-
-    let localTodos = localStorage.getItem('todos')
-    if (!localTodos) {
-      return
-    }
-
-    console.log(localTodos)
-    localTodos = JSON.parse(localTodos).todos
-    setTodos(localTodos)
-
-  }, [])
 
   return (
-    <>
-      <TodoInput todoValue={todoValue} setTodoValue={setTodoValue} handleAddTodos={handleAddTodos} />
-      <TodoList handleEditTodo={handleEditTodo} handleDeleteTodo={handleDeleteTodo} todos={todos} />
+    <> 
+    <div className="main">
+      {/* <GenericEvtHandler/> */}
+        <NavBar/>
+      <TodoList />
+    </div>
     </>
   )
 }

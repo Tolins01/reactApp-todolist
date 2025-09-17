@@ -1,5 +1,5 @@
 * {
-  font-family: 'Inter', sans-serif;
+  font-family:'Inter', sans-serif;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -11,8 +11,24 @@ h2,
 h3,
 input,
 button {
-  font-family: 'Press Start 2P', system-ui;
+  font-family:"Roboto",'Press Start 2P', system-ui;
 }
+
+.todobox{
+  border: 3px solid rgb(227, 15, 15);
+  justify-self: center;
+}
+
+.Underline{
+  text-decoration: underline;
+  color: red;
+}
+
+.dark{
+  text-decoration: none;
+  color: black;
+}
+
 
 #root {
   min-height: 100vh;
@@ -30,7 +46,6 @@ header {
 
 header,
 .main {
-  max-width: 800px;
   width: 100%;
   margin: 0 auto;
   gap: 14px;
@@ -59,6 +74,7 @@ header input {
   padding: 14px 18px;
   border: none;
   outline: none;
+  color:yellow;
   background: white;
 }
 
